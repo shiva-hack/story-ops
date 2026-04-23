@@ -1,0 +1,25 @@
+# visual.yml — visual identity for the brand-guide PDF.
+# All fields optional. If missing, the PDF falls back to defaults
+# (monochrome palette, Space Grotesk + DM Sans type stack).
+
+accent: "#0066CC"          # Primary accent color (used in brand guide)
+
+palette:
+  - { name: "Ink",     hex: "#0B0B0B" }
+  - { name: "Paper",   hex: "#FFFFFF" }
+  - { name: "Accent",  hex: "#0066CC" }
+  - { name: "Muted",   hex: "#6B6B6B" }
+  - { name: "Signal",  hex: "#C0392B" }
+  - { name: "Success", hex: "#2D7A3A" }
+
+typography:
+  display: "Space Grotesk"
+  body: "DM Sans"
+  mono: "JetBrains Mono"
+
+# Optional free-form markdown — rendered in the Visual section
+logo_rules: |
+  - Minimum clear space: 1.5× the height of the logo mark
+  - Minimum size: 24px digital, 12mm print
+  - Never: rotate, recolor outside the palette, stretch, add drop shadow
+  - Dark backgrounds: use paper (#FFFFFF) monochrome version

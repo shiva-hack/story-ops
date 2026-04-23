@@ -1,0 +1,79 @@
+# _profile.md — USER LAYER (never auto-updated)
+
+<!-- ============================================================
+     This file is YOURS. System updates will never touch it.
+
+     Put your narrative identity, archetypes, and signature moves
+     per protagonist here. brand-specific voice/messaging goes in
+     brands/<brand>/*. This file is for narrative identity that
+     spans brands or that you want the agent to always know.
+     ============================================================ -->
+
+## Personal narrative
+
+**Origin one-liner:** {one sentence — who I was before, what changed}
+
+**Where I'm going:** {the direction my work points — 1-2 sentences}
+
+**Superpower:** {the thing I do better than peers — name it specifically}
+
+**Signature move:** {a recurring thing in my writing — a metaphor I come back to, a structural habit, a worldview}
+
+## Protagonists
+
+### personal
+
+**Archetypes (pick 2–3 primary):**
+- [ ] Origin
+- [ ] Manifesto
+- [ ] Case study
+- [ ] Tutorial/explainer
+- [ ] Contrarian
+- [ ] Vulnerable
+- [ ] Vision
+
+**Hero proof points (2–5):**
+Each is a specific, credited moment. Not generic claims.
+- {What I did} → {result with metric} → {why it matters}
+- …
+
+**Non-negotiables:**
+- {topics I won't write about}
+- {stances I won't soften}
+- {names/companies I don't mention by policy}
+
+**Forbidden moves:**
+- {specific writing tics I don't do, e.g., "ending with a rhetorical question", "using 'humble brag'"}
+
+### brand-a (example — delete if not using)
+
+**Archetypes:** …
+**Hero proof points:** …
+**Non-negotiables:** …
+
+## Scoring weights (override system defaults)
+
+If you want `critique` to weight blocks differently than the defaults in `modes/_shared.md`:
+
+```yaml
+critique_weights:
+  personal:
+    craft: 1.0
+    voice_fit: 1.5       # voice is the most important for me
+    narrative_arc: 1.0
+    audience_fit: 1.0
+    risk: 1.2            # factual integrity matters
+    reach_potential: 0.8 # I don't optimize for virality
+    archetype_alignment: 1.0
+```
+
+## Story-bank seeds
+
+Recurring stories I draw from (interview, podcast, keynote — useful for `/story-ops draft`):
+
+1. **{title}** — STAR+R form, 2-3 lines per beat.
+2. …
+
+## Notes to my AI agent
+
+{anything you want the agent to always know — e.g., "I prefer short paragraphs", "never end with a question", "always credit sources inline, not in footnotes"}

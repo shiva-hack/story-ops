@@ -1,0 +1,29 @@
+{
+  "name": "story-ops",
+  "version": "0.1.0",
+  "description": "Storytelling operating system built on Claude Code — narratives, brand guidelines, voice fingerprinting, audience simulation",
+  "type": "module",
+  "scripts": {
+    "brand-guide": "node scripts/generate-brand-pdf.mjs",
+    "fingerprint": "node scripts/voice-fingerprint.mjs",
+    "lint": "node scripts/voice-lint.mjs",
+    "index:add": "node scripts/merge-index.mjs",
+    "index:verify": "node scripts/merge-index.mjs --verify",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "storytelling",
+    "brand-guidelines",
+    "narrative",
+    "claude-code",
+    "voice-fingerprint",
+    "audience-simulator"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "js-yaml": "^4.1.0",
+    "marked": "^14.1.3",
+    "playwright": "^1.48.0"
+  }
+}

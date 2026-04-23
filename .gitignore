@@ -1,0 +1,62 @@
+# =============================================================================
+# USER LAYER — never committed, never auto-updated
+# =============================================================================
+
+# User identity + narrative customization
+config/profile.yml
+modes/_profile.md
+
+# Per-brand content (voice, messaging, audiences, visual, corpus)
+# Keep brands/example/ as a committed reference template
+brands/*
+!brands/example/
+!brands/.gitkeep
+
+# Stories (drafts, published, index)
+stories/drafts/*
+!stories/drafts/.gitkeep
+stories/published/*
+!stories/published/.gitkeep
+stories/index.md
+
+# Pipeline + feedback
+data/*
+!data/.gitkeep
+
+# Generated artifacts
+reports/*
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+
+# Update system state
+.update-dismissed
+.update-lock
+
+# =============================================================================
+# Secrets
+# =============================================================================
+.env
+.env.*
+!.env.example
+
+# =============================================================================
+# Build / tooling
+# =============================================================================
+node_modules/
+package-lock.json
+bun.lock
+.resolved-prompt-*
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+*.mov
+*.mp4
+
+# =============================================================================
+# Claude Code local
+# =============================================================================
+.claude/settings.local.json
+.claude/memory/

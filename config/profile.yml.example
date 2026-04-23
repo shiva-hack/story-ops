@@ -1,0 +1,53 @@
+# config/profile.yml — USER LAYER (gitignored, never auto-updated)
+#
+# Copy this file to config/profile.yml and fill it in.
+# All fields are optional except "protagonists" (at least 1 required).
+
+# Top-level author identity — used for PDF metadata, file headers, etc.
+author:
+  name: "Your Name"
+  email: "you@example.com"
+  timezone: "America/New_York"
+
+# Protagonists this system writes for.
+# Each key (e.g., "personal", "brand-a") maps to a directory under brands/<key>/.
+# Default protagonist = "personal" if --brand is omitted.
+protagonists:
+
+  personal:
+    name: "Your Name"
+    role: "Creator / Operator / Whatever you are"
+    archetypes:
+      - contrarian
+      - case-study
+      - vision
+    surfaces:
+      - linkedin
+      - twitter
+      - substack
+    # Optional: override the default structure pick
+    default_structure: scqa
+
+  brand-a:
+    name: "Your Company Name"
+    role: "B2B SaaS for X"
+    archetypes:
+      - manifesto
+      - tutorial
+    surfaces:
+      - linkedin
+      - substack
+
+  # brand-b:
+  #   name: "…"
+  #   …
+
+# Global defaults (can be overridden per protagonist)
+defaults:
+  brand: personal
+  surface: linkedin
+  format: a4          # for brand-guide PDF
+
+# Language (informational — not used to switch mode files yet)
+language:
+  primary: en

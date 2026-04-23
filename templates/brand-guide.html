@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{brand_name}} — Brand Guide</title>
+<style>
+  :root {
+    --ink: #0b0b0b;
+    --paper: #ffffff;
+    --muted: #6b6b6b;
+    --rule: #e5e5e5;
+    --accent: {{accent_color}};
+  }
+
+  @page {
+    size: {{format}};
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4em;
+  }
+
+  h1 { font-size: 42pt; line-height: 1.05; letter-spacing: -0.025em; }
+  h2 { font-size: 22pt; line-height: 1.15; margin-top: 1.8em; }
+  h3 { font-size: 14pt; margin-top: 1.4em; }
+  h4 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+  p { margin: 0 0 0.8em; }
+
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0.75in 0.8in;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.2in 0.8in;
+  }
+
+  .cover-meta {
+    color: var(--muted);
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .cover-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 84pt;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-top: 0.4em;
+  }
+
+  .cover-tagline {
+    font-size: 14pt;
+    color: var(--muted);
+    max-width: 24em;
+    margin-top: 1.5em;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: auto;
+  }
+
+  /* Swatches */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12pt;
+    margin: 1em 0;
+  }
+  .swatch {
+    border: 1px solid var(--rule);
+    border-radius: 4pt;
+    overflow: hidden;
+  }
+  .swatch-chip {
+    height: 90pt;
+  }
+  .swatch-meta {
+    padding: 6pt 8pt;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  .swatch-name { font-weight: 600; }
+  .swatch-hex { color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  /* Type specimens */
+  .specimen {
+    border-top: 1px solid var(--rule);
+    padding: 0.8em 0;
+  }
+  .specimen-label {
+    font-size: 9pt;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .specimen-display { font-family: 'Space Grotesk', sans-serif; font-size: 36pt; line-height: 1.1; margin-top: 0.2em; }
+  .specimen-body { font-family: 'DM Sans', sans-serif; font-size: 14pt; line-height: 1.5; margin-top: 0.2em; }
+
+  /* Do / Don't */
+  .dodont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18pt;
+    margin: 1em 0;
+  }
+  .dodont-col { border: 1px solid var(--rule); border-radius: 4pt; padding: 12pt; }
+  .dodont-col.do { border-top: 3px solid #2d7a3a; }
+  .dodont-col.dont { border-top: 3px solid #c0392b; }
+  .dodont-col h4 { margin-top: 0; }
+  .dodont-example { background: #f7f7f7; padding: 8pt 10pt; border-radius: 3pt; margin: 6pt 0; font-size: 10pt; }
+
+  /* Persona cards */
+  .persona {
+    border: 1px solid var(--rule);
+    border-radius: 4pt;
+    padding: 14pt 16pt;
+    margin-bottom: 14pt;
+    page-break-inside: avoid;
+  }
+  .persona-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6pt;
+    margin-bottom: 8pt;
+  }
+  .persona-name { font-family: 'Space Grotesk', sans-serif; font-size: 15pt; font-weight: 600; }
+  .persona-role { font-size: 10pt; color: var(--muted); }
+  .persona-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14pt;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14pt;
+    margin: 1em 0;
+  }
+  .stat {
+    border-top: 2px solid var(--accent);
+    padding-top: 6pt;
+  }
+  .stat-label { font-size: 9pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 22pt; font-weight: 600; line-height: 1.1; margin-top: 2pt; }
+
+  /* Pillar blocks */
+  .pillar {
+    border-left: 3px solid var(--accent);
+    padding: 4pt 0 4pt 14pt;
+    margin-bottom: 14pt;
+  }
+  .pillar-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13pt; }
+  .pillar-body { color: var(--muted); font-size: 11pt; }
+
+  /* Forbidden/required word chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6pt; margin: 6pt 0; }
+  .chip {
+    display: inline-block;
+    padding: 3pt 8pt;
+    border-radius: 100pt;
+    font-size: 9pt;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chip.forbidden { background: #fbeae8; color: #8a2a1e; }
+  .chip.required { background: #e8f3eb; color: #1f5a2b; }
+
+  hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 1.2em 0; }
+
+  footer.page-foot {
+    position: fixed;
+    bottom: 0.3in;
+    left: 0.8in;
+    right: 0.8in;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<section class="page cover">
+  <div>
+    <div class="cover-meta">Brand Guide</div>
+    <div class="cover-brand">{{brand_name}}</div>
+    <div class="cover-tagline">{{brand_tagline}}</div>
+  </div>
+  <div class="cover-footer">
+    <span>Generated {{generated_at}}</span>
+    <span>v{{version_hash}}</span>
+  </div>
+</section>
+
+<!-- ========== VOICE ========== -->
+<section class="page">
+  <h2>Voice</h2>
+  <p>{{voice_summary}}</p>
+
+  <h3>Tone</h3>
+  <div>{{{voice_tone_html}}}</div>
+
+  <h3>Forbidden words</h3>
+  <div class="chips">
+    {{#each voice_forbidden}}
+    <span class="chip forbidden">{{this}}</span>
+    {{/each}}
+  </div>
+
+  <h3>Required phrases / signature moves</h3>
+  <div class="chips">
+    {{#each voice_required}}
+    <span class="chip required">{{this}}</span>
+    {{/each}}
+  </div>
+
+  {{#if voice_fingerprint_present}}
+  <h3>Voice Fingerprint (measured)</h3>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Avg sentence length</div>
+      <div class="stat-value">{{fingerprint.avg_sentence_length}} <span style="font-size:12pt;color:var(--muted);">words</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Reading level</div>
+      <div class="stat-value">{{fingerprint.reading_level}}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Passive voice</div>
+      <div class="stat-value">{{fingerprint.passive_ratio_pct}}%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Pronoun mix</div>
+      <div class="stat-value" style="font-size:14pt;">I {{fingerprint.pronoun_i}}% · we {{fingerprint.pronoun_we}}% · you {{fingerprint.pronoun_you}}%</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Corpus size</div>
+      <div class="stat-value">{{fingerprint.corpus_count}} <span style="font-size:12pt;color:var(--muted);">pieces</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Last refreshed</div>
+      <div class="stat-value" style="font-size:12pt;">{{fingerprint.generated_at}}</div>
+    </div>
+  </div>
+  {{/if}}
+</section>
+
+<!-- ========== MESSAGING ========== -->
+<section class="page">
+  <h2>Messaging</h2>
+
+  <h3>Positioning</h3>
+  <p>{{messaging_positioning}}</p>
+
+  <h3>Pillars</h3>
+  {{#each pillars}}
+  <div class="pillar">
+    <div class="pillar-title">{{title}}</div>
+    <div class="pillar-body">{{description}}</div>
+  </div>
+  {{/each}}
+
+  <h3>Elevator pitches</h3>
+  <h4>Short (one sentence)</h4>
+  <p>{{elevator_short}}</p>
+  <h4>Medium (~3 sentences)</h4>
+  <p>{{elevator_medium}}</p>
+  <h4>Long (one paragraph)</h4>
+  <p>{{elevator_long}}</p>
+</section>
+
+<!-- ========== AUDIENCES ========== -->
+<section class="page">
+  <h2>Audiences</h2>
+  <p>Every piece is reviewed against these personas via the Audience Simulator.</p>
+
+  {{#each audiences}}
+  <div class="persona">
+    <div class="persona-head">
+      <div class="persona-name">{{name}}</div>
+      <div class="persona-role">{{role}}</div>
+    </div>
+    <p>{{priors}}</p>
+    <div class="persona-cols">
+      <div>
+        <h4>Rewards</h4>
+        <ul>{{#each rewards}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+      <div>
+        <h4>Punishes</h4>
+        <ul>{{#each punishes}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+    </div>
+  </div>
+  {{/each}}
+</section>
+
+<!-- ========== VISUAL ========== -->
+<section class="page">
+  <h2>Visual</h2>
+
+  <h3>Palette</h3>
+  <div class="swatches">
+    {{#each palette}}
+    <div class="swatch">
+      <div class="swatch-chip" style="background: {{hex}};"></div>
+      <div class="swatch-meta">
+        <div class="swatch-name">{{name}}</div>
+        <div class="swatch-hex">{{hex}}</div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3>Typography</h3>
+  <div class="specimen">
+    <div class="specimen-label">Display — {{typography.display}}</div>
+    <div class="specimen-display">The quick brown fox jumps over the lazy dog.</div>
+  </div>
+  <div class="specimen">
+    <div class="specimen-label">Body — {{typography.body}}</div>
+    <div class="specimen-body">The quick brown fox jumps over the lazy dog. 0123456789.</div>
+  </div>
+
+  {{#if logo_rules}}
+  <h3>Logo usage</h3>
+  <div>{{{logo_rules_html}}}</div>
+  {{/if}}
+</section>
+
+<!-- ========== DO / DON'T ========== -->
+<section class="page">
+  <h2>Do / Don't</h2>
+
+  {{#each dodont}}
+  <div class="dodont">
+    <div class="dodont-col do">
+      <h4>Do</h4>
+      <p>{{do_rule}}</p>
+      {{#if do_example}}<div class="dodont-example">{{do_example}}</div>{{/if}}
+    </div>
+    <div class="dodont-col dont">
+      <h4>Don't</h4>
+      <p>{{dont_rule}}</p>
+      {{#if dont_example}}<div class="dodont-example">{{dont_example}}</div>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+</section>
+
+<footer class="page-foot">
+  <span>{{brand_name}} — Brand Guide</span>
+  <span>v{{version_hash}}</span>
+</footer>
+
+</body>
+</html>
